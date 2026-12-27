@@ -1,143 +1,68 @@
-\# STM32 GPIO Test Results
+# STM32 GPIO Test Results
 
+## Test Environment
 
+- Board: STM32 NUCLEO-C031C6
 
-\## Test Environment
+- Simulator: Wokwi
 
+- LED: LD4 (PA5)
 
+- Physical hardware: Not tested
 
-\- Board: STM32 NUCLEO-C031C6
+## GPIO-01: PA5 Output Configuration
 
-\- Simulator: Wokwi
+**Expected:** PA5 configured as GPIO output.
 
-\- LED: LD4 (PA5)
+**Actual:** PA5 output configuration used in the working BSRR experiment.
 
-\- Physical hardware: Not tested
+**Status:** PASS
 
+## GPIO-02: BSRR SET
 
+**Expected:** LD4 turns ON.
 
-\## GPIO-01: PA5 Output Configuration
+**Actual:** LD4 turned ON during the BSRR blink experiment.
 
+**Status:** PASS
 
+## GPIO-03: BSRR RESET
 
-\*\*Expected:\*\* PA5 configured as GPIO output.
+**Expected:** LD4 turns OFF.
 
+**Actual:** LD4 turned OFF during the BSRR blink experiment.
 
+**Status:** PASS
 
-\*\*Actual:\*\* PA5 output configuration used in the working BSRR experiment.
+## GPIO-04: ODR Assignment HIGH
 
+**Expected:** LD4 turns ON using ODR assignment.
 
+**Actual:** Not independently recorded.
 
-\*\*Status:\*\* PASS
+**Status:** NOT TESTED
 
+## GPIO-05: ODR Assignment LOW
 
+**Expected:** LD4 turns OFF using ODR assignment.
 
-\## GPIO-02: BSRR SET
+**Actual:** Not independently recorded.
 
+**Status:** NOT TESTED
 
+## RCC-01: GPIOA Clock Enable
 
-\*\*Expected:\*\* LD4 turns ON.
+**Expected:** Investigate whether Wokwi enforces GPIOA clock enable.
 
+**Actual:** Not independently verified.
 
+**Status:** NOT TESTED
 
-\*\*Actual:\*\* LD4 turned ON during the BSRR blink experiment.
-
-
-
-\*\*Status:\*\* PASS
-
-
-
-\## GPIO-03: BSRR RESET
-
-
-
-\*\*Expected:\*\* LD4 turns OFF.
-
-
-
-\*\*Actual:\*\* LD4 turned OFF during the BSRR blink experiment.
-
-
-
-\*\*Status:\*\* PASS
-
-
-
-\## GPIO-04: ODR Assignment HIGH
-
-
-
-\*\*Expected:\*\* LD4 turns ON using ODR assignment.
-
-
-
-\*\*Actual:\*\* Not independently recorded.
-
-
-
-\*\*Status:\*\* NOT TESTED
-
-
-
-\## GPIO-05: ODR Assignment LOW
-
-
-
-\*\*Expected:\*\* LD4 turns OFF using ODR assignment.
-
-
-
-\*\*Actual:\*\* Not independently recorded.
-
-
-
-\*\*Status:\*\* NOT TESTED
-
-
-
-\## GPIO-06: Masked ODR Preservation
-
-
-
-\*\*Expected:\*\* Changing PA5 must preserve unrelated output bits.
-
-
-
-\*\*Actual:\*\* Test not performed.
-
-
-
-\*\*Status:\*\* NOT TESTED
-
-
-
-\## RCC-01: GPIOA Clock Enable
-
-
-
-\*\*Expected:\*\* Investigate whether Wokwi enforces GPIOA clock enable.
-
-
-
-\*\*Actual:\*\* Not independently verified.
-
-
-
-\*\*Status:\*\* NOT TESTED
-
-
-
-\## Validation Limitations
-
-
+## Validation Limitations
 
 All recorded PASS results are simulation-based.
 
-
-
 Physical STM32 hardware validation remains pending.
-
 
 ## GPIO-06 — Masked ODR Preservation Test
 
@@ -165,3 +90,5 @@ Physical STM32 hardware validation remains pending.
 The simulation demonstrated that masked ODR operations on PA5 preserve the state of PA6.
 
 **Limitation:** Verified in Wokwi simulation only. Physical hardware validation remains pending.
+
+![GPIO-06 evidence](evidence/odr-pa5-pa6-pass.png)
