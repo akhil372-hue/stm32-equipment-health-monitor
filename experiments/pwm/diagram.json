@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "Akhil Yadav",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-st-nucleo-c031c6", "id": "nucleo", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 73.2, "left": 330.2, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 205.55,
+      "left": 288,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "$serialMonitor:TX", "nucleo:PA3", "", [] ],
+    [ "$serialMonitor:RX", "nucleo:PA2", "", [] ],
+    [ "led1:A", "r1:2", "green", [ "v0" ] ],
+    [ "nucleo:D5", "r1:1", "green", [ "h63.87", "v-8.77" ] ],
+    [ "nucleo:GND.9", "led1:C", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
