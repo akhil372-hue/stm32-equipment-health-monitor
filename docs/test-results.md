@@ -36,19 +36,35 @@
 
 ## GPIO-04: ODR Assignment HIGH
 
+**Date:** 30 December 2026
+
+**Environment:** Wokwi simulation — project `484451834423881729`, local sketch `experiments/01-odr/sketch.ino`
+
 **Expected:** LD4 turns ON using ODR assignment.
 
-**Actual:** Not independently recorded.
+**Actual:** At simulation time 00:02.626, LD4 was ON during the `GPIOA->ODR = (1U << 5);` phase.
 
-**Status:** NOT TESTED
+**Status:** PASS — Simulation
+
+**Evidence:** [GPIO-04 LD4 ON — Wokwi 00:02.626](evidence/odr-full-register-pa5-on.png)
+
+![GPIO-04 evidence: LD4 ON at Wokwi 00:02.626](evidence/odr-full-register-pa5-on.png)
 
 ## GPIO-05: ODR Assignment LOW
 
+**Date:** 30 December 2026
+
+**Environment:** Wokwi simulation — project `484451834423881729`, local sketch `experiments/01-odr/sketch.ino`
+
 **Expected:** LD4 turns OFF using ODR assignment.
 
-**Actual:** Not independently recorded.
+**Actual:** At simulation time 00:01.359, LD4 was OFF during the `GPIOA->ODR = 0;` phase.
 
-**Status:** NOT TESTED
+**Status:** PASS — Simulation
+
+**Evidence:** [GPIO-05 LD4 OFF — Wokwi 00:01.359](evidence/odr-full-register-pa5-off.png)
+
+![GPIO-05 evidence: LD4 OFF at Wokwi 00:01.359](evidence/odr-full-register-pa5-off.png)
 
 ## RCC-01: GPIOA Clock Enable
 
@@ -91,4 +107,37 @@ The simulation demonstrated that masked ODR operations on PA5 preserve the state
 
 **Limitation:** Verified in Wokwi simulation only. Physical hardware validation remains pending.
 
-![GPIO-06 evidence](evidence/odr-pa5-pa6-pass.png)
+**Evidence note:** This screenshot shows the masked ODR code and external-LED wiring, but the simulation is stopped (play button visible, no timer) and the external LED is not visibly lit. It is retained as a code/wiring reference only and is not used as active-behavior evidence. See the running-simulation re-verification screenshots below.
+
+![GPIO-06 code and wiring reference (simulation not running)](evidence/odr-pa5-pa6-pass.png)
+
+### Re-verification — 30 December 2026
+
+- **Environment:** Wokwi simulation — project `484576016844558337`, local sketch `experiments/04-odr-external-led/sketch.ino`
+- **Status:** PASS — Simulation
+
+Re-ran the external-LED Wokwi project, which matches the local masked ODR sketch. LD4 (PA5) toggled OFF and ON while PA6 stayed HIGH and the external LED remained ON.
+
+![GPIO-06 re-verification: PA5 OFF, PA6 ON](evidence/odr-masked-pa5-off-pa6-on.png)
+
+![GPIO-06 re-verification: PA5 ON, PA6 ON](evidence/odr-masked-pa5-on-pa6-on.png)
+
+## GPIO-07: External LED on PA6
+
+**Date:** 30 December 2026
+
+**Environment:** Wokwi simulation — project `484576016844558337`, local sketch `experiments/04-odr-external-led/sketch.ino`
+
+**Expected:** External LED on PA6 remains ON while PA5 toggles.
+
+**Actual:** At simulation time 00:23.612, LD4 (PA5) was OFF while the external LED on PA6 / D12 remained ON. At simulation time 00:24.878, LD4 (PA5) was ON while the external LED on PA6 / D12 remained ON.
+
+**Status:** PASS — Simulation
+
+**Evidence:** [PA5 OFF, PA6 ON](evidence/odr-masked-pa5-off-pa6-on.png) · [PA5 ON, PA6 ON](evidence/odr-masked-pa5-on-pa6-on.png)
+
+![GPIO-07 evidence: PA5 OFF, PA6 ON](evidence/odr-masked-pa5-off-pa6-on.png)
+
+![GPIO-07 evidence: PA5 ON, PA6 ON](evidence/odr-masked-pa5-on-pa6-on.png)
+
+**Limitation:** Verified in Wokwi simulation only. Physical hardware validation remains pending.

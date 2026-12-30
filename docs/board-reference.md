@@ -15,9 +15,13 @@ STM32 NUCLEO-C031C6
 | Function | Pin |
 |---|---|
 | Onboard user LED LD4 | PA5 |
-| Arduino digital pin | D13 |
+| Onboard LED Arduino header pin | D13 |
+| External LED experiment | PA6 / D12 |
+| Basic PWM experiment | D5 |
 
 LD4 turns ON when PA5 is driven HIGH.
+
+In the external LED experiment, Arduino pin D12 is controlled through PA6. The basic PWM experiment uses Arduino pin D5 with `analogWrite()`.
 
 ## Registers Used
 
@@ -27,6 +31,8 @@ LD4 turns ON when PA5 is driven HIGH.
 | GPIOA->MODER | GPIO pin mode configuration |
 | GPIOA->ODR | GPIO output state |
 | GPIOA->BSRR | GPIO atomic set/reset |
+
+The GPIO register experiments use these registers directly. The basic PWM experiment uses the Arduino `analogWrite()` function and does not configure TIM1 registers directly.
 
 ## References
 
